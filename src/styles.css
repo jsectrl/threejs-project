@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+@layer components {
+  .frontpanel {
+    @apply top-0 left-0 absolute w-full h-full px-80 z-10;
+  }
+
+  .backpanel {
+    @apply fixed inset-0 w-full h-full;
+  }
+
+  .container {
+    @apply flex flex-col p-12 rounded-xl bg-black/65 text-white;
+  }
+}

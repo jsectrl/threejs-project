@@ -1,7 +1,7 @@
 function BackPanel() {
   return (
     <>
-      <div id="backpanel">
+      <div className="backpanel">
         <canvas className="mainCanvas"></canvas>
       </div>
     </>

@@ -21,7 +21,7 @@ export default class Experience {
   public resources!: Resources;
   public debug!: Debug;
 
-  constructor(canvas?: HTMLCanvasElement) {
+  constructor(canvas?: HTMLCanvasElement | null) {
     if (instance) {
       return instance;
     } else {

@@ -1,8 +1,10 @@
-import { PerspectiveCamera } from "three";
+import { PerspectiveCamera, Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Scene } from "three";
 import Experience from "./Experience";
 import type Sizes from "../utils/Sizes";
+import type Debug from "../utils/Debug";
+import type GUI from "lil-gui";
 
 export default class Camera {
   public instance!: PerspectiveCamera;
@@ -11,14 +13,23 @@ export default class Camera {
   public sizes: Sizes;
   public canvas: HTMLCanvasElement;
   public scene: Scene;
+  public debug: Debug;
+  public cameraFolder!: GUI;
 
   constructor() {
     this.experience = new Experience();
     this.sizes = this.experience.sizes;
     this.canvas = this.experience.canvas;
     this.scene = this.experience.scene;
+    this.debug = this.experience.debug;
+
+    if (this.debug.active) {
+      this.cameraFolder = this.debug.ui.addFolder("camera");
+    }
+
     this.setInstance();
     this.setControls();
+    this.setDebug();
   }
 
   public setInstance(): void {
@@ -28,13 +39,41 @@ export default class Camera {
       0.1,
       100,
     );
-    this.instance.position.set(7, 3, 7);
+    this.instance.position.set(0, 2, 10);
+    this.instance.lookAt(new Vector3(0, 0, 0));
     this.scene.add(this.instance);
   }
 
   public setControls(): void {
     this.controls = new OrbitControls(this.instance, this.canvas);
     this.controls.enableDamping = true;
+    // this.controls = new FlyControls(this.instance, this.canvas);
+    // this.controls.dragToLook = true;
+  }
+
+  public setDebug(): void {
+    if (this.debug.active) {
+      this.cameraFolder
+        .add(this.instance.position, "x")
+        .min(-10)
+        .max(10)
+        .step(1)
+        .name("Position X");
+
+      this.cameraFolder
+        .add(this.instance.position, "y")
+        .min(-10)
+        .max(10)
+        .step(0.1)
+        .name("Position Y");
+
+      this.cameraFolder
+        .add(this.instance.position, "z")
+        .min(-10)
+        .max(10)
+        .step(0.1)
+        .name("Position Z");
+    }
   }
 
   public resize(): void {
@@ -43,6 +82,7 @@ export default class Camera {
   }
 
   public update(): void {
+    // this.controls.update(this.experience.time.delta * 0.01);
     this.controls.update();
   }
 }
