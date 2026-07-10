@@ -21,6 +21,7 @@ export default class Renderer {
 
   public setInstance(): void {
     this.instance = new WebGLRenderer({ canvas: this.canvas, antialias: true });
+    this.instance.shadowMap.enabled = true;
     this.instance.setSize(this.sizes.width, this.sizes.height);
     this.instance.setPixelRatio(this.sizes.pixelRatio);
   }

@@ -7,6 +7,7 @@ import World from "./world/World";
 import Sources from "../utils/Sources";
 import Resources from "./Resources";
 import Debug from "../utils/Debug";
+import Scroller from "../utils/Scroller";
 
 let instance: Experience | null = null;
 
@@ -20,6 +21,7 @@ export default class Experience {
   public world!: World;
   public resources!: Resources;
   public debug!: Debug;
+  public scroller!: Scroller;
 
   constructor(canvas?: HTMLCanvasElement | null) {
     if (instance) {
@@ -39,7 +41,7 @@ export default class Experience {
     this.renderer = new Renderer();
     this.resources = new Resources(Sources);
     this.world = new World();
-    console.log(this.resources);
+    this.scroller = new Scroller();
 
     // Handling rezising
     this.sizes.on("resize", () => {
@@ -49,6 +51,10 @@ export default class Experience {
     // Handling time passing
     this.time.on("update", () => {
       this.update();
+    });
+
+    this.scroller.on("scroll", () => {
+      this.scroll();
     });
   }
 
@@ -61,5 +67,9 @@ export default class Experience {
     this.camera.update();
     this.renderer.update();
     this.world.update();
+  }
+
+  public scroll(): void {
+    this.world.scroll();
   }
 }

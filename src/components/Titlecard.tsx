@@ -1,9 +1,7 @@
 export default function Titlecard() {
   return (
     <>
-      <div className="flex justify-center">
-        <h1 className="text-9xl">Title</h1>
-      </div>
+      <div className="w-full h-60 border-2 border-green-600"></div>
     </>
   );
 }

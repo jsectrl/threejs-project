@@ -41,7 +41,7 @@ export default class Spider {
 
   public setModel(): void {
     this.model = this.resource.scene;
-    this.model.scale.set(0.02, 0.02, 0.02);
+    this.model.scale.set(0.1, 0.1, 0.1);
     this.scene.add(this.model);
 
     console.log(this.model);
