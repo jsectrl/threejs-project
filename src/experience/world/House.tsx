@@ -46,7 +46,7 @@ export default class House {
     house.traverse((child: any) => {
       if (child instanceof Mesh) {
         child.material.emissive.set(child.material.color);
-        child.material.emissiveIntensity = 0.1;
+        child.material.emissiveIntensity = 0;
       }
     });
     house.scale.set(0.01, 0.01, 0.01);
@@ -66,17 +66,11 @@ export default class House {
 
   public setBubble(): void {
     const bubble = new Mesh(
-      new SphereGeometry(3),
+      new SphereGeometry(3, 64, 64),
       new MeshPhysicalMaterial({
-        color: "white",
-        transmission: 0.8, // Makes the material fully transparent/glassy
-        opacity: 1, // Combined with transmission
-        transparent: true,
+        transmission: 1, // Makes the material fully transparent/glassy
         roughness: 0.0, // Smooth, highly reflective surface
-        ior: 1.1, // Index of Refraction for a bubble (close to air/soap)
-        thickness: 0.5, // Thickness of the "glass" to simulate refraction
-        specularIntensity: 1.0,
-        specularColor: "0xffffff",
+        metalness: 0,
       }),
     );
     this.group.add(bubble);
