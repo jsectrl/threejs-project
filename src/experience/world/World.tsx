@@ -40,8 +40,4 @@ export default class World {
       this.environment.update();
     }
   }
-
-  public scroll(): void {
-    this.text.lift();
-  }
 }

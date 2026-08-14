@@ -6,6 +6,7 @@ import {
   MeshPhysicalMaterial,
   Scene,
   SphereGeometry,
+  PointLight,
 } from "three";
 import Experience from "../Experience";
 import Resources from "../Resources";
@@ -47,6 +48,7 @@ export default class House {
       if (child instanceof Mesh) {
         child.material.emissive.set(child.material.color);
         child.material.emissiveIntensity = 0;
+        child.castShadow = false;
       }
     });
     house.scale.set(0.01, 0.01, 0.01);

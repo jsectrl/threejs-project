@@ -8,7 +8,7 @@ export default function Icon({
   return (
     <>
       <div className="flex flex-col">
-        <div className="flex relative icon bg-gold rounded-full border-4 border-royal text-white">
+        <div className="flex relative rounded-full border-4 icon">
           {children}
         </div>
         <h2 className={`w-full icon-text text-center text-royal py-2`}>

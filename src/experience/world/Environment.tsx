@@ -4,10 +4,6 @@ import {
   Scene,
   DirectionalLight,
   Mesh,
-  MeshStandardMaterial,
-  Color,
-  Vector3,
-  MeshPhysicalMaterial,
   AmbientLight,
 } from "three";
 import Experience from "../Experience";
@@ -57,20 +53,15 @@ export default class Environment {
   }
 
   public setStaticLight(): void {
-    this.staticLight = new AmbientLight("white", 0.5);
+    this.staticLight = new AmbientLight("white", 5);
     this.scene.add(this.staticLight);
   }
 
   public setRotatingLight(): void {
     this.rotatingLight = new DirectionalLight("white", 10);
-    this.rotatingLight.position.set(0, 0, 4);
+    this.rotatingLight.position.set(0, 0, 0);
     this.scene.add(this.rotatingLight);
   }
 
-  public update(): void {
-    this.rotatingLight.position.x =
-      4 * Math.cos(this.experience.time.elapsed / 3000);
-    this.rotatingLight.position.z =
-      4 * Math.sin(this.experience.time.elapsed / 3000);
-  }
+  public update(): void {}
 }

@@ -1,13 +1,19 @@
 import EventEmitter from "./EventEmitter";
 
 export default class Scroller extends EventEmitter {
-  public yScroll = 0;
+  public currentPage = 0;
+  public angle = 0;
 
   constructor() {
     super();
 
-    window.addEventListener("scroll", () => {
-      this.yScroll = window.scrollY;
+    const frontpanel = document.querySelector<HTMLElement>(".frontpanel");
+
+    frontpanel?.addEventListener("scroll", () => {
+      this.currentPage = Math.floor(
+        frontpanel.scrollLeft / frontpanel.clientWidth,
+      );
+      this.angle = (frontpanel.scrollLeft - 4) / (4 * frontpanel.clientWidth);
       this.trigger("scroll");
     });
   }

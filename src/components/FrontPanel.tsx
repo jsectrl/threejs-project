@@ -8,13 +8,11 @@ function FrontPanel() {
   return (
     <>
       <div className="frontpanel">
-        <div className="flex flex-col h-screen bg-black scrollbar-none overflow-y-scroll snap-y snap-mandatory">
-          <Titlecard />
-          <About />
-          <PestServices />
-          <TermiteServices />
-          <Contact />
-        </div>
+        <Titlecard />
+        <About />
+        <PestServices />
+        <TermiteServices />
+        <Contact />
       </div>
     </>
   );

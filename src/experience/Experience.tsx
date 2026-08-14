@@ -37,11 +37,11 @@ export default class Experience {
     this.time = new Time();
     this.debug = new Debug();
     this.scene = new THREE.Scene();
+    this.scroller = new Scroller();
     this.camera = new Camera();
     this.renderer = new Renderer();
     this.resources = new Resources(Sources);
     this.world = new World();
-    this.scroller = new Scroller();
 
     // Handling rezising
     this.sizes.on("resize", () => {
@@ -51,10 +51,6 @@ export default class Experience {
     // Handling time passing
     this.time.on("update", () => {
       this.update();
-    });
-
-    this.scroller.on("scroll", () => {
-      this.scroll();
     });
   }
 
@@ -67,9 +63,5 @@ export default class Experience {
     this.camera.update();
     this.renderer.update();
     this.world.update();
-  }
-
-  public scroll(): void {
-    this.world.scroll();
   }
 }

@@ -5,6 +5,7 @@ import Experience from "./Experience";
 import type Sizes from "../utils/Sizes";
 import type Debug from "../utils/Debug";
 import type GUI from "lil-gui";
+import type Scroller from "../utils/Scroller";
 
 export default class Camera {
   public instance!: PerspectiveCamera;
@@ -13,7 +14,9 @@ export default class Camera {
   public sizes: Sizes;
   public canvas: HTMLCanvasElement;
   public scene: Scene;
+  public scroller: Scroller;
   public debug: Debug;
+
   public cameraFolder!: GUI;
 
   constructor() {
@@ -22,13 +25,14 @@ export default class Camera {
     this.canvas = this.experience.canvas;
     this.scene = this.experience.scene;
     this.debug = this.experience.debug;
+    this.scroller = this.experience.scroller;
 
     if (this.debug.active) {
       this.cameraFolder = this.debug.ui.addFolder("camera");
     }
 
     this.setInstance();
-    this.setControls();
+    //this.setControls();
     this.setDebug();
   }
 
@@ -39,7 +43,11 @@ export default class Camera {
       0.1,
       100,
     );
-    this.instance.position.set(0, 2, 10);
+    let page = this.scroller.currentPage / 4;
+    let xPosition = 15 * Math.cos(2 * Math.PI * page - Math.PI / 2);
+    let zPosition = 15 * Math.sin(2 * Math.PI * page + Math.PI / 2);
+    this.instance.position.set(xPosition, 2, zPosition);
+    this.instance.lookAt(new Vector3(0, 0, 0));
     this.scene.add(this.instance);
   }
 
@@ -82,6 +90,15 @@ export default class Camera {
 
   public update(): void {
     // this.controls.update(this.experience.time.delta * 0.01);
-    this.controls.update();
+    //this.controls.update();
+    let angle = this.scroller.angle;
+    let target = new Vector3(0, 0, 0);
+    let xPosition = 15 * Math.cos(-2 * Math.PI * angle + Math.PI / 4);
+    let zPosition = 15 * Math.sin(-2 * Math.PI * angle + Math.PI / 4);
+    this.instance.position.x = xPosition;
+    this.instance.position.z = zPosition;
+    this.instance.lookAt(target);
   }
+
+  public scroll(): void {}
 }
