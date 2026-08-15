@@ -1,4 +1,4 @@
-import Titlecard from "./Titlecard";
+import Titlecard from "./sections/Titlecard";
 import About from "./sections/About";
 import PestServices from "./sections/PestServices";
 import TermiteServices from "./sections/TermiteServices";

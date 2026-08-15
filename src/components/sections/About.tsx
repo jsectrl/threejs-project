@@ -1,9 +1,9 @@
-import Container from "../containers/Container";
+import Section from "../containers/Section";
 
 export default function About() {
   return (
     <>
-      <Container>
+      <Section id="about">
         <div className="innerContainerDouble">
           <div className="w-1/2 h-full flex flex-col">
             <div className="topSection">
@@ -53,7 +53,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </Container>
+      </Section>
     </>
   );
 }

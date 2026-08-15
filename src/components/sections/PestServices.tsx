@@ -1,4 +1,4 @@
-import Container from "../containers/Container";
+import Container from "../containers/Section";
 import Icon from "../containers/icon";
 import Rat from "../../assets/icons/rat.svg";
 import Ant from "../../assets/icons/ant.svg";

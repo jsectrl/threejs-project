@@ -1,4 +1,4 @@
-import Container from "../containers/Container";
+import Container from "../containers/Section";
 
 export default function Contact() {
   return (

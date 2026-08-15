@@ -1,4 +1,4 @@
-import Container from "../containers/Container";
+import Container from "../containers/Section";
 import Icon from "../containers/icon";
 import Termite from "../../assets/icons/termite.svg";
 import Residential from "../../assets/icons/residential.svg";
