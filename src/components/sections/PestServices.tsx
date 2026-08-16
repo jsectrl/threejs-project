@@ -1,5 +1,6 @@
-import Container from "../containers/Section";
-import Icon from "../containers/icon";
+import Section from "../containers/Section";
+import Banner from "../containers/Banner";
+import Icon from "../containers/Icon";
 import Rat from "../../assets/icons/rat.svg";
 import Ant from "../../assets/icons/ant.svg";
 import Flea from "../../assets/icons/flea.svg";
@@ -9,10 +10,10 @@ import Spider from "../../assets/icons/spider.svg";
 import Roach from "../../assets/icons/roach.svg";
 import Wasp from "../../assets/icons/wasp.svg";
 
-function PestPanel() {
+function LeftPanel() {
   return (
     <>
-      <div className="grid grid-cols-4 gap-4 px-20 py-8 justify-items-center">
+      <div className="pestPanel">
         <Icon label="Ants">
           <Ant className="fill-red-400 w-full h-full" />
         </Icon>
@@ -25,6 +26,15 @@ function PestPanel() {
         <Icon label="Fleas">
           <Flea className="fill-red-400 w-full h-full" />
         </Icon>
+      </div>
+    </>
+  );
+}
+
+function RightPanel() {
+  return (
+    <>
+      <div className="pestPanel">
         <Icon label="Moths">
           <Moth className="fill-red-400 w-full h-full" />
         </Icon>
@@ -41,31 +51,39 @@ function PestPanel() {
     </>
   );
 }
+
 export default function PestServices() {
   return (
     <>
-      <Container>
-        <div className="innerContainerSingle">
-          <div className="topSection">
-            <h1 className="sectionTitle">Pest Control Services</h1>
-          </div>
-          <div className="h-4/5 flex flex-col justify-around">
-            <h2 className="sectionSubtitle">
-              Looking for a trusted pest control service?
-            </h2>
-            <p className="sectionContent">
-              With over 15 years of hands-on experience, we provide fast,
-              effective, and reliable pest control services for homes and
-              businesses across the Inland Empire. Whether it's cockroaches,
-              ants, rats, wasps, bedbugs, fleas, spiders, or other pests, we
-              know how to eliminate the problem and keep it from coming back.
-              Our goal is simple: protect your property and give you peace of
-              mind.
-            </p>
-            <PestPanel />
+      <Section id="pest-services">
+        <div className="innerSection">
+          <Banner
+            title="Pest Control"
+            subtitle="Looking for a trusted service?"
+          />
+          <div className="innerColumns">
+            <div className="column">
+              <RightPanel />
+            </div>
+            <div className="column">
+              <div className="contentBox">
+                <p className="contentText">
+                  With over 15 years of hands-on experience, we provide fast,
+                  effective, and reliable pest control services for homes and
+                  businesses across the Inland Empire. Whether it's cockroaches,
+                  ants, rats, wasps, bedbugs, fleas, spiders, or other pests, we
+                  know how to eliminate the problem and keep it from coming
+                  back. Our goal is simple: protect your property and give you
+                  peace of mind.
+                </p>
+              </div>
+            </div>
+            <div className="column">
+              <LeftPanel />
+            </div>
           </div>
         </div>
-      </Container>
+      </Section>
     </>
   );
 }

@@ -18,8 +18,15 @@
   --color-aqua: #199cd0;
   --color-scarlet: #dd1c1a;
   --color-amber: #f0c808;
+  --color-honey: #eca72c;
+  --color-black: #0d1321;
+  --color-blue: #3777ff;
+  --color-razz: #f61067;
+  --color-sage: #7fb069;
 
-  --color-rat: #777977;
+  --color-ghost: #f0eff4;
+  --color-grey: #dcdcdd;
+
   --color-mango: #e99219;
   --color-roach: #a16f3b;
   --color-moth: #9c8f5b;
@@ -43,7 +50,7 @@ h1 {
 
 @layer components {
   .frontpanel {
-    @apply top-0 left-0 absolute w-full h-screen z-10 snap-x snap-mandatory flex bg-black scrollbar-none overflow-x-scroll;
+    @apply top-0 left-0 absolute w-screen h-screen z-10 snap-x snap-mandatory flex bg-black scrollbar-none overflow-x-scroll overflow-y-hidden;
   }
 
   .backpanel {
@@ -51,27 +58,43 @@ h1 {
   }
 
   .section {
-    @apply min-w-full min-h-screen snap-center snap-always;
+    @apply h-screen w-screen shrink-0 snap-center snap-always;
+  }
+
+  .innerSection {
+    @apply px-40 py-20 w-full h-full flex flex-col;
+  }
+
+  .innerColumns {
+    @apply flex grow space-x-4;
+  }
+
+  .column {
+    @apply w-1/2 grow flex flex-col justify-around items-center;
   }
 
   .innerContainerDouble {
-    @apply w-full h-full bg-transparent flex px-68 space-x-4;
+    @apply w-full h-full flex space-x-4;
   }
 
   .innerContainerSingle {
     @apply w-full h-full bg-transparent flex flex-col px-68 space-x-4;
   }
 
-  .topSection {
-    @apply h-1/5 flex flex-col justify-end;
+  .banner {
+    @apply flex w-full h-40 bg-transparent items-center;
   }
 
-  .bottomSection {
-    @apply flex flex-col h-4/5 justify-around;
+  .bannerBit {
+    @apply h-full w-14;
   }
 
-  .sectionTitle {
-    @apply text-8xl font-section-heading text-white;
+  .bannerTitle {
+    @apply text-8xl font-section-heading font-bold italic text-royal;
+  }
+
+  .bannerSubtitle {
+    @apply text-4xl font-section-heading italic  text-beetle;
   }
 
   .sectionSubtitle {
@@ -82,12 +105,24 @@ h1 {
     @apply w-1/2;
   }
 
-  .sectionContent {
-    @apply text-xl font-section-content text-balance bg-orange-500 rounded-2xl p-4;
+  .contentBox {
+    @apply border-2 border-ghost p-4;
+  }
+
+  .contentText {
+    @apply text-xl font-section-content text-center text-ghost font-bold;
+  }
+
+  .svgBox {
+    @apply flex flex-col items-center justify-center;
   }
 
   .icon {
-    @apply h-16 w-16 p-2 md:p-6 md:h-34 md:w-34;
+    @apply h-30 w-30 p-2;
+  }
+
+  .imageBox {
+    @apply w-80 h-80 bg-beetle;
   }
 
   .titlecardContainer {
@@ -110,6 +145,10 @@ h1 {
     @apply font-section-heading font-semibold leading-0.5 text-4xl text-aqua;
   }
 
+  .pestPanel {
+    @apply grid grid-cols-2 gap-4 w-full h-full py-20;
+  }
+
   .socialPanel {
     @apply flex space-x-2 mt-6;
   }
@@ -120,5 +159,21 @@ h1 {
 
   .socialLinkHover {
     @apply transform-gpu hover:scale-120 transition-transform duration-300 ease-in-out;
+  }
+
+  .serviceAreas {
+    @apply h-150 w-150 flex flex-col border-2 border-ghost justify-around items-center;
+  }
+
+  .serviceAreasLabel {
+    @apply font-section-heading font-bold text-amber text-4xl;
+  }
+
+  .protectBanner {
+    @apply flex flex-col w-full items-end;
+  }
+
+  .protectText {
+    @apply text-6xl capitalize font-section-heading text-amber font-bold italic origin-right transition duration-300 ease-in-out hover:scale-150;
   }
 }
