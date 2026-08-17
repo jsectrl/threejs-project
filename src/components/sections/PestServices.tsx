@@ -1,6 +1,6 @@
 import Section from "../containers/Section";
 import Banner from "../containers/Banner";
-import Icon from "../containers/Icon";
+import AimIcon from "../containers/AimIcon";
 import Rat from "../../assets/icons/rat.svg";
 import Ant from "../../assets/icons/ant.svg";
 import Flea from "../../assets/icons/flea.svg";
@@ -14,18 +14,18 @@ function LeftPanel() {
   return (
     <>
       <div className="pestPanel">
-        <Icon label="Ants">
-          <Ant className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Rodents">
-          <Rat className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Spiders">
-          <Spider className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Fleas">
-          <Flea className="fill-red-400 w-full h-full" />
-        </Icon>
+        <AimIcon label="Ants">
+          <Ant className="pestSvg fill-plum" />
+        </AimIcon>
+        <AimIcon label="Rodents">
+          <Rat className="pestSvg fill-rat" />
+        </AimIcon>
+        <AimIcon label="Spiders">
+          <Spider className="pestSvg fill-spider" />
+        </AimIcon>
+        <AimIcon label="Fleas">
+          <Flea className="pestSvg fill-flea" />
+        </AimIcon>
       </div>
     </>
   );
@@ -35,18 +35,18 @@ function RightPanel() {
   return (
     <>
       <div className="pestPanel">
-        <Icon label="Moths">
-          <Moth className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Bedbugs">
-          <Bedbug className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Roaches">
-          <Roach className="fill-red-400 w-full h-full" />
-        </Icon>
-        <Icon label="Wasps">
-          <Wasp className="fill-red-400  w-full h-full" />
-        </Icon>
+        <AimIcon label="Moths">
+          <Moth className="pestSvg fill-moth" />
+        </AimIcon>
+        <AimIcon label="Bedbugs">
+          <Bedbug className="pestSvg fill-moss" />
+        </AimIcon>
+        <AimIcon label="Roaches">
+          <Roach className="pestSvg fill-roach" />
+        </AimIcon>
+        <AimIcon label="Wasps">
+          <Wasp className="pestSvg fill-wasp" />
+        </AimIcon>
       </div>
     </>
   );

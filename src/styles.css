@@ -23,15 +23,19 @@
   --color-blue: #3777ff;
   --color-razz: #f61067;
   --color-sage: #7fb069;
+  --color-jade: #4cb944;
 
   --color-ghost: #f0eff4;
   --color-grey: #dcdcdd;
 
   --color-mango: #e99219;
+  --color-plum: #e97060;
+  --color-rat: #777977;
   --color-roach: #a16f3b;
   --color-moth: #9c8f5b;
   --color-flea: #443f2e;
   --color-spider: #8d4074;
+  --color-moss: #77a95f;
   --color-wasp: #da9c2e;
   --color-commercial: #42473f;
   --color-home: #8a2e31;
@@ -50,7 +54,7 @@ h1 {
 
 @layer components {
   .frontpanel {
-    @apply top-0 left-0 absolute w-screen h-screen z-10 snap-x snap-mandatory flex bg-black scrollbar-none overflow-x-scroll overflow-y-hidden;
+    @apply top-0 left-0 absolute min-h-screen w-screen h-screen z-10 snap-x snap-mandatory flex bg-black scrollbar-none overflow-x-scroll overflow-y-hidden;
   }
 
   .backpanel {
@@ -66,19 +70,11 @@ h1 {
   }
 
   .innerColumns {
-    @apply flex grow space-x-4;
+    @apply flex h-full gap-4;
   }
 
   .column {
-    @apply w-1/2 grow flex flex-col justify-around items-center;
-  }
-
-  .innerContainerDouble {
-    @apply w-full h-full flex space-x-4;
-  }
-
-  .innerContainerSingle {
-    @apply w-full h-full bg-transparent flex flex-col px-68 space-x-4;
+    @apply flex h-full flex-1 flex-col justify-around items-center;
   }
 
   .banner {
@@ -113,8 +109,24 @@ h1 {
     @apply text-xl font-section-content text-center text-ghost font-bold;
   }
 
+  .gridBox {
+    @apply flex flex-col;
+  }
+
+  .hexBox {
+    @apply absolute fill-jade inset-0 w-full h-full duration-300 ease-in-out  transition;
+  }
+
+  .aimBox {
+    @apply absolute fill-transparent inset-0 w-full h-full p-12 duration-300 ease-in-out transition;
+  }
+
   .svgBox {
-    @apply flex flex-col items-center justify-center;
+    @apply flex p-16 relative;
+  }
+
+  .gridLabel {
+    @apply w-full text-center text-amber text-2xl font-bold py-2;
   }
 
   .icon {
@@ -149,6 +161,10 @@ h1 {
     @apply grid grid-cols-2 gap-4 w-full h-full py-20;
   }
 
+  .pestSvg {
+    @apply w-full h-full;
+  }
+
   .socialPanel {
     @apply flex space-x-2 mt-6;
   }
@@ -175,5 +191,25 @@ h1 {
 
   .protectText {
     @apply text-6xl capitalize font-section-heading text-amber font-bold italic origin-right transition duration-300 ease-in-out hover:scale-150;
+  }
+
+  .termiteBlock {
+    @apply flex flex-1 min-w-0 min-h-0;
+  }
+
+  .testimonialBlock {
+    @apply flex flex-1;
+  }
+
+  .termiteGrid {
+    @apply grid grid-cols-3 gap-4 p-4;
+  }
+
+  .termiteBox {
+    @apply flex flex-col;
+  }
+
+  .smallIcon {
+    @apply flex w-full h-full;
   }
 }
