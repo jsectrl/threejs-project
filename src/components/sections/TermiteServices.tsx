@@ -8,15 +8,18 @@ import Commercial from "../../assets/icons/commercial.svg";
 function TermiteIcons() {
   return (
     <>
-      <div className="termiteGrid">
+      <div className="termitePanel">
+        <div />
         <HexIcon label="Termites">
           <Termite className="fill-termite smallIcon" />
         </HexIcon>
+        <div />
+        <HexIcon label="Residential">
+          <Residential className="fill-termite smallIcon" />
+        </HexIcon>
+        <div />
         <HexIcon label="Commercial">
           <Commercial className="fill-commercial smallIcon" />
-        </HexIcon>
-        <HexIcon label="Residential">
-          <Residential className="fill-home smallIcon" />
         </HexIcon>
       </div>
     </>
@@ -33,9 +36,10 @@ export default function TermiteServices() {
             subtitle="and Customer Testimonials"
           />
           <div className="innerColumns">
-            <div className="column">
-              <div className="termiteBlock">
-                <p className="sectionContent">
+            <div className="column px-40">
+              <TermiteIcons />
+              <div className="contentBox">
+                <p className="contentText">
                   We provide expert termite inspections and treatments for both
                   residential and commercial properties. Whether you’re dealing
                   with an active infestation or need a thorough inspection for
@@ -44,9 +48,7 @@ export default function TermiteServices() {
                   identify the problem quickly and deliver safe, effective
                   solutions that last.
                 </p>
-                <TermiteIcons />
               </div>
-              <div className="testimonialBlock bg-white">kajdsfi</div>
             </div>
           </div>
         </div>

@@ -1,28 +1,15 @@
 import Section from "../containers/Section";
+import Banner from "../containers/Banner";
 
 export default function About() {
   return (
     <>
       <Section id="about">
         <div className="innerSection">
-          <div className="banner">
-            <div className="bannerBit bg-ghost" />
-            <div className="bannerBit bg-grey" />
-            <div className="bannerBit bg-aqua" />
-            <div className="bannerBit bg-beetle" />
-            <div className="bannerBit bg-royal" />
-            <div className="px-4 flex flex-col grow items-center">
-              <h1 className="bannerTitle">About Us</h1>
-              <h2 className="bannerSubtitle">
-                The only pest service you will need
-              </h2>
-            </div>
-            <div className="bannerBit bg-royal" />
-            <div className="bannerBit bg-beetle" />
-            <div className="bannerBit bg-aqua" />
-            <div className="bannerBit bg-grey" />
-            <div className="bannerBit bg-ghost" />
-          </div>
+          <Banner
+            title="About"
+            subtitle="The only pest service you will need"
+          />
           <div className="innerColumns">
             <div className="column">
               <div className="contentBox">

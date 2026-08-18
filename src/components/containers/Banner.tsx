@@ -13,7 +13,7 @@ export default function Banner({
         <div className="bannerBit bg-aqua" />
         <div className="bannerBit bg-beetle" />
         <div className="bannerBit bg-royal" />
-        <div className="px-4 flex flex-col grow items-center">
+        <div className="bannerTextbox">
           <h1 className="bannerTitle">{title}</h1>
           <h2 className="bannerSubtitle">{subtitle}</h2>
         </div>

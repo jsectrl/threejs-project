@@ -1,5 +1,4 @@
 import Hexagon from "../../assets/icons/hexagon.svg";
-import Aim from "../../assets/icons/aim.svg";
 
 export default function HexIcon({
   children,
@@ -11,8 +10,8 @@ export default function HexIcon({
   return (
     <>
       <div className="termiteBox">
-        <div className="svgBox">
-          <Hexagon className="hexBox fill-amber" />
+        <div className="termiteSvgBox">
+          <Hexagon className="hexBox" />
           {children}
         </div>
         <h2 className="gridLabel">{label}</h2>

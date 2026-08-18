@@ -40,6 +40,8 @@
   --color-commercial: #42473f;
   --color-home: #8a2e31;
   --color-termite: #63563c;
+
+  --color-midnight: #1c0b19;
 }
 
 html,
@@ -62,27 +64,31 @@ h1 {
   }
 
   .section {
-    @apply h-screen w-screen shrink-0 snap-center snap-always;
+    @apply h-screen max-h-screen w-screen shrink-0 snap-center snap-always;
   }
 
   .innerSection {
-    @apply px-40 py-20 w-full h-full flex flex-col;
+    @apply w-full h-full max-h-screen flex flex-col p-4 items-center;
   }
 
   .innerColumns {
-    @apply flex h-full gap-4;
+    @apply flex w-full h-full gap-4 min-h-0 px-40;
   }
 
   .column {
-    @apply flex h-full flex-1 flex-col justify-around items-center;
+    @apply flex h-full min-h-0 flex-1  flex-col justify-around items-center;
   }
 
   .banner {
-    @apply flex w-full h-40 bg-transparent items-center;
+    @apply flex w-fit h-40 items-center [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)] border-b-2 border-b-aqua overflow-hidden;
   }
 
   .bannerBit {
-    @apply h-full w-14;
+    @apply h-full w-8 opacity-100;
+  }
+
+  .bannerTextbox {
+    @apply px-60 flex flex-col items-center bg-aqua/10;
   }
 
   .bannerTitle {
@@ -126,11 +132,7 @@ h1 {
   }
 
   .gridLabel {
-    @apply w-full text-center text-amber text-2xl font-bold py-2;
-  }
-
-  .icon {
-    @apply h-30 w-30 p-2;
+    @apply w-full text-center text-amber text-2xl font-bold;
   }
 
   .imageBox {
@@ -201,15 +203,63 @@ h1 {
     @apply flex flex-1;
   }
 
-  .termiteGrid {
-    @apply grid grid-cols-3 gap-4 p-4;
+  .termitePanel {
+    @apply grid  grid-cols-3 grid-rows-2 gap-4 min-h-0 py-4;
   }
 
   .termiteBox {
-    @apply flex flex-col;
+    @apply flex flex-col min-h-0 items-center aspect-square;
+  }
+
+  .termiteSvgBox {
+    @apply flex min-h-0 relative p-12;
   }
 
   .smallIcon {
-    @apply flex w-full h-full;
+    @apply h-full w-full;
+  }
+
+  .reviewBlock {
+    @apply flex flex-col flex-1 border-2 justify-around;
+  }
+
+  .reviewBlockTitle {
+    @apply text-xl font-bold font-section-heading text-white;
+  }
+
+  .review {
+    @apply flex bg-amber;
+  }
+
+  .reviewText {
+    @apply text-lg text-black;
+  }
+
+  .contactForm {
+    @apply flex flex-col justify-around gap-4;
+  }
+
+  .formTitle {
+    @apply text-4xl text-amber font-section-heading;
+  }
+
+  .formLabel {
+    @apply text-amber text-lg font-bold;
+  }
+
+  .formElement {
+    @apply flex flex-col flex-1 border-b-2 border-amber;
+  }
+
+  .formMessageElement {
+    @apply flex flex-col flex-2 border-b-2 border-amber;
+  }
+
+  .formInput {
+    @apply text-amber font-bold text-2xl p-2 grow justify-start;
+  }
+
+  .formButton {
+    @apply hover:cursor-pointer hover:bg-amber hover:text-black text-amber text-2xl font-bold border-2 border-amber rounded-full transition duration-200 ease-in-out;
   }
 }
