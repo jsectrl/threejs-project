@@ -56,31 +56,35 @@ h1 {
 
 @layer components {
   .frontpanel {
-    @apply top-0 left-0 absolute min-h-screen w-screen h-screen z-10 snap-x snap-mandatory flex bg-black scrollbar-none overflow-x-scroll overflow-y-hidden;
+    @apply absolute inset-0 z-10 snap-x snap-mandatory flex scrollbar-none overflow-x-scroll bg-transparent;
   }
 
   .backpanel {
     @apply fixed inset-0 w-full h-full;
   }
 
+  .menuOverlay {
+    @apply fixed h-screen w-screen shrink-0 flex flex-col items-center justify-between -z-10 px-30 p-4 bg-transparent;
+  }
+
   .section {
-    @apply h-screen max-h-screen w-screen shrink-0 snap-center snap-always;
+    @apply h-screen w-screen shrink-0 snap-center snap-always p-4;
   }
 
   .innerSection {
-    @apply w-full h-full max-h-screen flex flex-col p-4 items-center;
+    @apply flex flex-col w-full h-full flex-1 pb-20;
   }
 
   .innerColumns {
-    @apply flex w-full h-full gap-4 min-h-0 px-40;
+    @apply flex gap-4 px-40 flex-1;
   }
 
   .column {
-    @apply flex h-full min-h-0 flex-1  flex-col justify-around items-center;
+    @apply flex flex-1 flex-col items-center justify-around p-4;
   }
 
   .banner {
-    @apply flex w-fit h-40 items-center [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)] border-b-2 border-b-aqua overflow-hidden;
+    @apply flex w-full h-40 [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)] border-2 border-b-aqua border-t-ghost overflow-hidden drop-shadow-2xl drop-shadow-ghost;
   }
 
   .bannerBit {
@@ -88,7 +92,11 @@ h1 {
   }
 
   .bannerTextbox {
-    @apply px-60 flex flex-col items-center bg-aqua/10;
+    @apply px-60 w-full h-full flex flex-col items-center bg-aqua/10;
+  }
+
+  .menuImage {
+    @apply flex;
   }
 
   .bannerTitle {
@@ -97,6 +105,10 @@ h1 {
 
   .bannerSubtitle {
     @apply text-4xl font-section-heading italic  text-beetle;
+  }
+
+  .menu {
+    @apply flex h-20 w-1/2 [clip-path:polygon(10%_0,90%_0,100%_100%,0_100%)] border-2 border-t-aqua border-b-ghost bg-ghost justify-center p-2 opacity-80;
   }
 
   .sectionSubtitle {
@@ -120,7 +132,7 @@ h1 {
   }
 
   .hexBox {
-    @apply absolute fill-jade inset-0 w-full h-full duration-300 ease-in-out  transition;
+    @apply absolute fill-aqua inset-0 w-full h-full duration-300 ease-in-out transition;
   }
 
   .aimBox {
@@ -128,15 +140,15 @@ h1 {
   }
 
   .svgBox {
-    @apply flex p-16 relative;
+    @apply flex p-12 relative flex-3;
   }
 
   .gridLabel {
-    @apply w-full text-center text-amber text-2xl font-bold;
+    @apply w-full text-center text-amber text-2xl font-bold flex-1;
   }
 
   .imageBox {
-    @apply w-80 h-80 bg-beetle;
+    @apply flex opacity-50 hover:opacity-100 transition ease-in-out duration-300;
   }
 
   .titlecardContainer {
@@ -160,7 +172,7 @@ h1 {
   }
 
   .pestPanel {
-    @apply grid grid-cols-2 gap-4 w-full h-full py-20;
+    @apply grid grid-cols-2 h-full;
   }
 
   .pestSvg {
@@ -179,8 +191,12 @@ h1 {
     @apply transform-gpu hover:scale-120 transition-transform duration-300 ease-in-out;
   }
 
+  .sectionTitleBox {
+    @apply flex flex-col items-center h-40;
+  }
+
   .serviceAreas {
-    @apply h-150 w-150 flex flex-col border-2 border-ghost justify-around items-center;
+    @apply flex flex-col flex-1 justify-around items-center p-4;
   }
 
   .serviceAreasLabel {
@@ -195,52 +211,44 @@ h1 {
     @apply text-6xl capitalize font-section-heading text-amber font-bold italic origin-right transition duration-300 ease-in-out hover:scale-150;
   }
 
-  .termiteBlock {
-    @apply flex flex-1 min-w-0 min-h-0;
-  }
-
   .testimonialBlock {
     @apply flex flex-1;
   }
 
   .termitePanel {
-    @apply grid  grid-cols-3 grid-rows-2 gap-4 min-h-0 py-4;
+    @apply flex flex-1;
   }
 
   .termiteBox {
-    @apply flex flex-col min-h-0 items-center aspect-square;
+    @apply flex flex-col w-full h-full p-12;
   }
 
   .termiteSvgBox {
-    @apply flex min-h-0 relative p-12;
+    @apply flex relative p-12 flex-3;
   }
 
   .smallIcon {
-    @apply h-full w-full;
+    @apply h-full w-full p-12;
   }
 
   .reviewBlock {
-    @apply flex flex-col flex-1 border-2 justify-around;
-  }
-
-  .reviewBlockTitle {
-    @apply text-xl font-bold font-section-heading text-white;
+    @apply flex gap-4 justify-center p-4;
   }
 
   .review {
-    @apply flex bg-amber;
+    @apply flex flex-col p-6 bg-amber rounded-md justify-between;
   }
 
   .reviewText {
-    @apply text-lg text-black;
+    @apply text-xl font-bold text-white;
   }
 
   .contactForm {
-    @apply flex flex-col justify-around gap-4;
+    @apply flex flex-col flex-1 justify-around gap-4;
   }
 
   .formTitle {
-    @apply text-4xl text-amber font-section-heading;
+    @apply text-4xl text-amber font-section-heading py-4;
   }
 
   .formLabel {
@@ -260,6 +268,22 @@ h1 {
   }
 
   .formButton {
-    @apply hover:cursor-pointer hover:bg-amber hover:text-black text-amber text-2xl font-bold border-2 border-amber rounded-full transition duration-200 ease-in-out;
+    @apply hover:cursor-pointer hover:bg-amber hover:text-black text-amber text-2xl font-bold border-2 border-amber rounded-full transition duration-200 ease-in-out py-2 mx-12;
+  }
+
+  .formColumn {
+    @apply flex flex-col flex-1 justify-around py-4;
+  }
+
+  .reviewColumn {
+    @apply flex flex-2 flex-col justify-around;
+  }
+
+  .starContainer {
+    @apply flex gap-2;
+  }
+
+  .starbox {
+    @apply h-full w-full hover:rotate-90 transition duration-300 ease-in-out;
   }
 }

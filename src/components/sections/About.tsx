@@ -1,14 +1,14 @@
 import Section from "../containers/Section";
-import Banner from "../containers/Banner";
+import SectionTitle from "../containers/SectionTitle";
 
 export default function About() {
   return (
     <>
       <Section id="about">
         <div className="innerSection">
-          <Banner
-            title="About"
-            subtitle="The only pest service you will need"
+          <SectionTitle
+            title="About Us"
+            subtitle="The Only Pest Service You Will Need"
           />
           <div className="innerColumns">
             <div className="column">
@@ -39,11 +39,15 @@ export default function About() {
             <div className="column">
               <div className="serviceAreas">
                 <h2 className="serviceAreasLabel">Areas of Service</h2>
-                <div className="imageBox"></div>
-                <p className="contentText">
-                  Serving residential and commercial customers across San
-                  Bernardino County, Riverside County, and Los Angeles County.
-                </p>
+                <div className="imageBox">
+                  <img src="/images/service_areas.png" alt="Service Ares" />
+                </div>
+                <div className="contentBox">
+                  <p className="contentText">
+                    Serving residential and commercial customers across San
+                    Bernardino County, Riverside County, and Los Angeles County.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

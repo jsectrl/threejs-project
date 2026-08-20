@@ -1,6 +1,6 @@
 import Section from "../containers/Section";
 import HexIcon from "../containers/HexIcon";
-import Banner from "../containers/Banner";
+import SectionTitle from "../containers/SectionTitle";
 import Termite from "../../assets/icons/termite.svg";
 import Residential from "../../assets/icons/residential.svg";
 import Commercial from "../../assets/icons/commercial.svg";
@@ -9,15 +9,12 @@ function TermiteIcons() {
   return (
     <>
       <div className="termitePanel">
-        <div />
         <HexIcon label="Termites">
           <Termite className="fill-termite smallIcon" />
         </HexIcon>
-        <div />
         <HexIcon label="Residential">
           <Residential className="fill-termite smallIcon" />
         </HexIcon>
-        <div />
         <HexIcon label="Commercial">
           <Commercial className="fill-commercial smallIcon" />
         </HexIcon>
@@ -31,12 +28,12 @@ export default function TermiteServices() {
     <>
       <Section id="termite-services">
         <div className="innerSection">
-          <Banner
+          <SectionTitle
             title="Termite Services"
-            subtitle="and Customer Testimonials"
+            subtitle="Another Essential Service"
           />
           <div className="innerColumns">
-            <div className="column px-40">
+            <div className="column">
               <TermiteIcons />
               <div className="contentBox">
                 <p className="contentText">

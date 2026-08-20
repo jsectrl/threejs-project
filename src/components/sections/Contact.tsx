@@ -1,5 +1,6 @@
 import Section from "../containers/Section";
-import Banner from "../containers/Banner";
+import SectionTitle from "../containers/SectionTitle";
+import Star from "../../assets/icons/star.svg";
 
 function InputField({
   id,
@@ -56,14 +57,41 @@ function MessageField({
   );
 }
 
+function Stars() {
+  return (
+    <>
+      <div className="starContainer">
+        <div className="starbox">
+          <Star className="h-full w-full" />
+        </div>
+        <div className="starbox">
+          <Star className="h-full w-full" />
+        </div>
+        <div className="starbox">
+          <Star className="h-full w-full" />
+        </div>
+        <div className="starbox">
+          <Star className="h-full w-full" />
+        </div>
+        <div className="starbox">
+          <Star className="h-full w-full" />
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function Contact() {
   return (
     <>
       <Section id="contact-us">
         <div className="innerSection">
-          <Banner title="Contact Us" subtitle="We are only a phone call away" />
+          <SectionTitle
+            title="Contact Us"
+            subtitle="Hear What Others Are Saying"
+          />
           <div className="innerColumns">
-            <div className="column">
+            <div className="formColumn">
               <h2 className="formTitle">Let's have a chat!</h2>
               <form className="contactForm" action="">
                 <InputField
@@ -94,56 +122,41 @@ export default function Contact() {
                 </button>
               </form>
             </div>
-            <div className="column">
+            <div className="reviewColumn">
+              <div className="contentBox">
+                <p className="contentText text-md">
+                  We are proud to have a 100% customer satisfaction rate. Some
+                  of our past clients have shared some words detailing their
+                  experience working with us. We encourage you to take a look,
+                  and if you are interested in asking us a question or just
+                  reaching out, please fill out the form. We will contact you as
+                  soon as possible.
+                </p>
+              </div>
               <div className="reviewBlock">
-                <h2 className="reviewBlockTitle">We want to hear from you</h2>
-                <div className="contentBox">
-                  <p className="contentText">
-                    We are proud to have a 100% customer satisfaction rate. Some
-                    of our past clients have shared some words detailing their
-                    experience working with us. We encourage you to take a look,
-                    and if you are interested in asking us a question or just
-                    reaching out, please fill out the form. We will contact you
-                    as soon as possible.
+                <div className="review">
+                  <p className="reviewText">
+                    "Great experience from start to finish. The service was
+                    professional, high-quality, and easy to schedule. They were
+                    responsive and reliable. I would definitely recommend them!"
                   </p>
+                  <Stars />
                 </div>
-                <div className="flex gap-6">
-                  <div className="review">
-                    <p className="reviewText">
-                      "We had a great experience working with this extermination
-                      company. The team was professional, friendly, and easy to
-                      communicate with from start to finish. The quality of the
-                      service was excellent, and they took the time to make sure
-                      everything was handled properly. Scheduling was simple,
-                      and they were very accessible whenever we had questions. I
-                      would definitely recommend them to anyone looking for
-                      reliable, professional pest control services.""
-                    </p>
-                  </div>
-                  <div className="review">
-                    <p className="reviewText">
-                      "Working with this company was a very positive experience.
-                      They were punctual, knowledgeable, and provided
-                      high-quality service. We really appreciated how easy it
-                      was to get in touch with them and how quickly they
-                      responded to our needs. The entire process was
-                      straightforward and stress-free. I would highly recommend
-                      this business to anyone looking for dependable and
-                      effective extermination services."
-                    </p>
-                  </div>
-                  <div className="review">
-                    <p className="reviewText">
-                      "We were very impressed with the service we received.
-                      Everyone was professional, courteous, and clearly cared
-                      about doing a great job. The quality of the work was
-                      excellent, and communication was easy throughout the
-                      entire process. They were accessible, responsive, and made
-                      sure we were satisfied with the service. I would
-                      absolutely recommend this company to anyone needing pest
-                      control or extermination services."
-                    </p>
-                  </div>
+                <div className="review">
+                  <p className="reviewText">
+                    Excellent service and very professional team. They were easy
+                    to reach, showed up on time, and did a great job. I highly
+                    recommend them for anyone needing pest control.""
+                  </p>
+                  <Stars />
+                </div>
+                <div className="review">
+                  <p className="reviewText">
+                    "Very happy with the service! The team was friendly,
+                    responsive, and delivered great results. Everything was
+                    simple and convenient. I would absolutely recommend them."
+                  </p>
+                  <Stars />
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import Section from "../containers/Section";
-import Banner from "../containers/Banner";
+import SectionTitle from "../containers/SectionTitle";
 import AimIcon from "../containers/AimIcon";
 import Rat from "../../assets/icons/rat.svg";
 import Ant from "../../assets/icons/ant.svg";
@@ -57,9 +57,9 @@ export default function PestServices() {
     <>
       <Section id="pest-services">
         <div className="innerSection">
-          <Banner
-            title="Pest Control"
-            subtitle="Looking for a trusted service?"
+          <SectionTitle
+            title="Pest Services"
+            subtitle="We Take Care of Everything"
           />
           <div className="innerColumns">
             <div className="column">

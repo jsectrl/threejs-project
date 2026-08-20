@@ -14,7 +14,7 @@ export default function HexIcon({
           <Hexagon className="hexBox" />
           {children}
         </div>
-        <h2 className="gridLabel">{label}</h2>
+        <h2 className="gridLabel py-4">{label}</h2>
       </div>
     </>
   );
