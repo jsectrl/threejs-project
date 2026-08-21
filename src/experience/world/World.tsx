@@ -1,10 +1,10 @@
-import { Scene, AxesHelper } from "three";
+import { Scene, Vector3 } from "three";
 import Experience from "../Experience";
 import Resources from "../Resources";
 import House from "./House";
 import Environment from "./Environment";
-import Text from "./Text";
 import Infestation from "./Infestation";
+import Sun from "./Sun";
 
 export default class World {
   public experience: Experience;
@@ -12,12 +12,18 @@ export default class World {
   public environment!: Environment;
   public resources: Resources;
   public infestation!: Infestation;
+  public house!: House;
   public text!: Text;
+  public sun!: Sun;
+  public origin!: Vector3;
+  public rotation!: Vector3;
 
   constructor() {
     this.experience = new Experience();
     this.scene = this.experience.scene;
     this.resources = this.experience.resources;
+    this.origin = new Vector3(-3, -1, 1.5);
+    this.rotation = new Vector3(0.2, -0.3, 0);
 
     this.resources.on("ready", () => {
       this.environment = new Environment();
@@ -26,10 +32,9 @@ export default class World {
   }
 
   public setWorld() {
-    const axesHelper = new AxesHelper(5);
-    this.scene.add(axesHelper);
-    const house = new House();
-    this.infestation = new Infestation();
+    this.house = new House(this.origin, this.rotation);
+    this.sun = new Sun();
+    this.infestation = new Infestation(this.origin);
   }
 
   public update(): void {

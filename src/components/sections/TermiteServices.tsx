@@ -9,14 +9,15 @@ function TermiteIcons() {
   return (
     <>
       <div className="termitePanel">
-        <HexIcon label="Termites">
-          <Termite className="fill-termite smallIcon" />
-        </HexIcon>
         <HexIcon label="Residential">
-          <Residential className="fill-termite smallIcon" />
+          <Residential className="fill-jade smallIcon" />
         </HexIcon>
+        <HexIcon label="Termites">
+          <Termite className="fill-scarlet smallIcon" />
+        </HexIcon>
+
         <HexIcon label="Commercial">
-          <Commercial className="fill-commercial smallIcon" />
+          <Commercial className="fill-ghost smallIcon" />
         </HexIcon>
       </div>
     </>

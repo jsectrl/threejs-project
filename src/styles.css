@@ -56,7 +56,7 @@ h1 {
 
 @layer components {
   .frontpanel {
-    @apply absolute inset-0 z-10 snap-x snap-mandatory flex scrollbar-none overflow-x-scroll bg-transparent;
+    @apply absolute inset-0 z-10 snap-x snap-mandatory flex scrollbar-none overflow-x-scroll;
   }
 
   .backpanel {
@@ -84,7 +84,7 @@ h1 {
   }
 
   .banner {
-    @apply flex w-full h-40 [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)] border-2 border-b-aqua border-t-ghost overflow-hidden drop-shadow-2xl drop-shadow-ghost;
+    @apply flex w-full h-40 [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)] border-2 border-b-aqua border-t-ghost  bg-midnight/30 overflow-hidden;
   }
 
   .bannerBit {
@@ -120,7 +120,7 @@ h1 {
   }
 
   .contentBox {
-    @apply border-2 border-ghost p-4;
+    @apply border-2 border-ghost p-4 bg-midnight/80;
   }
 
   .contentText {

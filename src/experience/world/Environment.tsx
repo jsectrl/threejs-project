@@ -5,6 +5,7 @@ import {
   DirectionalLight,
   Mesh,
   AmbientLight,
+  Vector3,
 } from "three";
 import Experience from "../Experience";
 import type Resources from "../Resources";
@@ -21,14 +22,14 @@ export default class Environment {
   public scene: Scene;
   public environmentMap!: EnviromentMap;
   public staticLight!: AmbientLight;
-  public rotatingLight!: DirectionalLight;
+  public directionalLight!: DirectionalLight;
 
   constructor() {
     this.experience = new Experience();
     this.scene = this.experience.scene;
     this.resources = this.experience.resources;
-    //this.setStaticLight();
-    this.setRotatingLight();
+    //this.setAmbientLight();
+    this.setDirectionalLight();
     this.setEnvironmentMap();
   }
 
@@ -52,15 +53,16 @@ export default class Environment {
     this.environmentMap.updateMaterials();
   }
 
-  public setStaticLight(): void {
-    this.staticLight = new AmbientLight("white", 5);
+  public setAmbientLight(): void {
+    this.staticLight = new AmbientLight("white", 0.5);
     this.scene.add(this.staticLight);
   }
 
-  public setRotatingLight(): void {
-    this.rotatingLight = new DirectionalLight("white", 10);
-    this.rotatingLight.position.set(0, 0, 0);
-    this.scene.add(this.rotatingLight);
+  public setDirectionalLight(): void {
+    this.directionalLight = new DirectionalLight("#59b7d9", 2);
+    this.directionalLight.position.set(-2, 0, 15);
+    this.directionalLight.lookAt(new Vector3(0, 0, 0));
+    this.scene.add(this.directionalLight);
   }
 
   public update(): void {}

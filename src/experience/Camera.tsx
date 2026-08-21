@@ -27,13 +27,9 @@ export default class Camera {
     this.debug = this.experience.debug;
     this.scroller = this.experience.scroller;
 
-    if (this.debug.active) {
-      this.cameraFolder = this.debug.ui.addFolder("camera");
-    }
-
     this.setInstance();
-    //this.setControls();
-    this.setDebug();
+    this.setControls();
+    //this.setDebug();
   }
 
   public setInstance(): void {
@@ -43,10 +39,9 @@ export default class Camera {
       0.1,
       100,
     );
-    let page = this.scroller.currentPage / 4;
-    let xPosition = 15 * Math.cos(2 * Math.PI * page - Math.PI / 2);
-    let zPosition = 15 * Math.sin(2 * Math.PI * page + Math.PI / 2);
-    this.instance.position.set(xPosition, 2, zPosition);
+    // let xPosition = 15 * Math.cos(2 * Math.PI * page - Math.PI / 2);
+    // let zPosition = 15 * Math.sin(2 * Math.PI * page + Math.PI / 2);
+    this.instance.position.set(0, 0, 15);
     this.instance.lookAt(new Vector3(0, 0, 0));
     this.scene.add(this.instance);
   }
@@ -54,8 +49,6 @@ export default class Camera {
   public setControls(): void {
     this.controls = new OrbitControls(this.instance, this.canvas);
     this.controls.enableDamping = true;
-    // this.controls = new FlyControls(this.instance, this.canvas);
-    // this.controls.dragToLook = true;
   }
 
   public setDebug(): void {
@@ -89,15 +82,8 @@ export default class Camera {
   }
 
   public update(): void {
-    // this.controls.update(this.experience.time.delta * 0.01);
-    //this.controls.update();
-    let angle = this.scroller.angle;
-    let target = new Vector3(0, 0, 0);
-    let xPosition = 15 * Math.cos(-2 * Math.PI * angle + Math.PI / 4);
-    let zPosition = 15 * Math.sin(-2 * Math.PI * angle + Math.PI / 4);
-    this.instance.position.x = xPosition;
-    this.instance.position.z = zPosition;
-    this.instance.lookAt(target);
+    this.controls.update(this.experience.time.delta * 0.01);
+    this.controls.update();
   }
 
   public scroll(): void {}

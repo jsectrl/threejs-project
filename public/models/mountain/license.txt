@@ -1,8 +1,0 @@
-Model Information:
-* title:	Free Textured Mountain | Blender
-* source:	https://sketchfab.com/3d-models/free-textured-mountain-blender-121f97e179414fb38ea72a14189a0bde
-* author:	Lit For 20 (https://sketchfab.com/LitFor20)
-
-Model License:
-* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
-* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
