@@ -39,8 +39,6 @@ export default class Camera {
       0.1,
       100,
     );
-    // let xPosition = 15 * Math.cos(2 * Math.PI * page - Math.PI / 2);
-    // let zPosition = 15 * Math.sin(2 * Math.PI * page + Math.PI / 2);
     this.instance.position.set(0, 0, 15);
     this.instance.lookAt(new Vector3(0, 0, 0));
     this.scene.add(this.instance);

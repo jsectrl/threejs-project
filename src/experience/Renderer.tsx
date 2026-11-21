@@ -10,12 +10,14 @@ export default class Renderer {
   public camera: Camera;
   public scene: Scene;
   public instance!: WebGLRenderer;
+
   constructor() {
     this.experience = new Experience();
     this.canvas = this.experience.canvas;
     this.sizes = this.experience.sizes;
     this.camera = this.experience.camera;
     this.scene = this.experience.scene;
+    console.log(this.sizes);
     this.setInstance();
   }
 

@@ -1,9 +1,21 @@
+import { useEffect, useRef } from "react";
+import Experience from "../experience/Experience";
+
 function BackPanel() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) return;
+
+    const experience = new Experience(canvasRef.current);
+
+    return () => {
+      experience.destroy();
+    };
+  }, []);
   return (
     <>
-      <div className="backpanel">
-        <canvas className="mainCanvas"></canvas>
-      </div>
+      <canvas ref={canvasRef} className="mainCanvas"></canvas>
     </>
   );
 }
